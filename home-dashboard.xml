@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>home-dashboard</Name>
+  <Repository>ghcr.io/platten/home-dashboard</Repository>
+  <Registry>https://github.com/platten/home-dashboard</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/platten/home-dashboard/issues</Support>
+  <Project>https://github.com/platten/home-dashboard</Project>
+  <Overview>A small self-hosted start page: a search bar on top (search engine selectable in Settings — Brave, DuckDuckGo, Kagi, Google, Bing) and a configurable grid of link boxes that open in a new tab. Rust (axum) backend, vanilla HTML/CSS/JS frontend, single JSON config file. Light/dark theme, responsive down to phone widths.&#xD;
+&#xD;
+Images are published to GHCR on every push to main as sha-&lt;commit&gt; tags (no latest tag). Use the Tag field to pick a published commit.&#xD;
+&#xD;
+The container runs as uid/gid 10001 and publishes the web UI on loopback only by default; access from other tailnet devices is provided separately via Tailscale Serve (configured outside this template). There is no authentication.</Overview>
+  <Category>Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8384]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/platten/unraid-templates/main/home-dashboard.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/platten/unraid-templates/main/icons/home-dashboard.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Tag" Target="Tag" Default="sha-a52db1f89f78249af0fde155866c56cb98083ab9" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="WebUI Port" Target="8384" Default="8384" Mode="publish" Description="Web UI port (published on loopback only by default)" Type="Port" Display="always" Required="true" Mask="false">8384</Config>
+  <Config Name="Config" Target="/data" Default="/mnt/user/appdata/home-dashboard/data" Mode="rw" Description="Persistent config directory (config.json)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/home-dashboard/data</Config>
+</Container>
