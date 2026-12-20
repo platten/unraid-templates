@@ -25,7 +25,7 @@ The container runs as uid/gid 10001 and publishes the web UI on loopback only by
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Config Name="Tag" Target="Tag" Default="sha-a52db1f89f78249af0fde155866c56cb98083ab9" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Tag" Target="Tag" Default="sha-610b22a9cd9f075b9ae2d5cedfad35a687183b4d" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="WebUI Port" Target="8384" Default="8384" Mode="publish" Description="Web UI port (published on loopback only by default)" Type="Port" Display="always" Required="true" Mask="false">8384</Config>
   <Config Name="Config" Target="/data" Default="/mnt/user/appdata/home-dashboard/data" Mode="rw" Description="Persistent config directory (config.json)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/home-dashboard/data</Config>
 </Container>
